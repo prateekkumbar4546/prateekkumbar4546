@@ -2,15 +2,15 @@
 
 Data scientist, 7 years in generative AI. Based in Bentonville, Arkansas.
 
-I build small, working tools and publish the evidence — including when the evidence says the idea does not work.
+I build small, working tools and publish the evidence, including when the evidence says the idea does not work.
 
 ## What I'm building now
 
-- **[TableLift](https://github.com/prateekkumbar4546/tablelift)** — PDF tables to clean Excel workbooks. FastAPI + MCP plugin, Free and Pro tiers, 49 checks passing.
-- **[rea-hunt](https://github.com/prateekkumbar4546/rea-hunt)** — Evidence-gated vulnerability hunting with REA + Ghidra. JS/Electron rules R1–R10 and native-binary rules R11–R15. No finding without cited evidence.
-- **[grok-desk](https://github.com/prateekkumbar4546/grok-desk)** — Paper-only 6-agent trading desk. Rule-based, no live orders, no real money.
-- **[trading-backtest-engine](https://github.com/prateekkumbar4546/trading-backtest-engine)** — BNF risk rules plus a 10-method, 28-ticker, 10-year backtest engine. Paper only. Headline result: no single-ticker timing method beat buy-and-hold, except concentrated US momentum rotation.
-- **[ai-host-reels](https://github.com/prateekkumbar4546/ai-host-reels)** — Dry-run planner for 8 AI-host reels. Plans briefs and estimates cost before any generation spend.
+- **[TableLift](https://github.com/prateekkumbar4546/tablelift)**: PDF tables to clean Excel workbooks. FastAPI + MCP plugin, Free and Pro tiers, 49 checks passing.
+- **[rea-hunt](https://github.com/prateekkumbar4546/rea-hunt)**: Evidence-gated vulnerability hunting with REA + Ghidra. JS/Electron rules R1-R10 and native-binary rules R11-R15. No finding without cited evidence.
+- **[grok-desk](https://github.com/prateekkumbar4546/grok-desk)**: Paper-only 6-agent trading desk. Rule-based, no live orders, no real money.
+- **[trading-backtest-engine](https://github.com/prateekkumbar4546/trading-backtest-engine)**: BNF risk rules plus a 10-method, 28-ticker, 10-year backtest engine. Paper only. Headline result: no single-ticker timing method beat buy-and-hold, except concentrated US momentum rotation.
+- **[ai-host-reels](https://github.com/prateekkumbar4546/ai-host-reels)**: Dry-run planner for 8 AI-host reels. Plans briefs and estimates cost before any generation spend.
 
 ## Earlier work
 
