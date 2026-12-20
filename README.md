@@ -1,6 +1,6 @@
 # Prateek Kumar Kumbar
 
-Data scientist, 7 years in generative AI. Based in Bentonville, Arkansas.
+Data scientist, 7 years in generative AI. 
 
 I build small, working tools and publish the evidence, including when the evidence says the idea does not work.
 
