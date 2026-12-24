@@ -45,12 +45,13 @@ synthetic, and negative results stay up.
 Writing on this work:
 [contract-graded agent loops](https://prateekkumbar4546.github.io/writing/contract-graded-agent-loops.html),
 [grading trajectories and cost](https://prateekkumbar4546.github.io/writing/agent-eval-harness-graders-trajectory-cost-gates.html),
+[FDE eval gates](https://prateekkumbar4546.github.io/writing/fde-eval-gates-rag-prompt-observability.html),
 and
-[FDE eval gates](https://prateekkumbar4546.github.io/writing/fde-eval-gates-rag-prompt-observability.html).
+[ordering contracts](https://prateekkumbar4546.github.io/writing/ordering-contracts-delivered-before-shipped.html).
 
 ## Contracts layer
 
-**[holds](https://github.com/prateekkumbar4546/holds)** (v0.12.0) -
+**[holds](https://github.com/prateekkumbar4546/holds)** (v0.13.0) -
 contracts for Python data code, the layer under the agent work. Prove
 a function within stated bounds, or get the counterexample. Verdicts
 are graded by how strong the evidence actually is: `PROVED_BOUNDED`
@@ -63,9 +64,9 @@ report says so instead of passing quietly).
 The same idea covers dataframe invariants over plain dict rows:
 leakage, schema and uniqueness, point in time joins, deduplication
 and idempotency, aggregation conservation, distribution drift,
-referential integrity, reconciliation, freshness, and value
-domains. Current results, with limits: 27 of 27 seeded faults
-caught, 253 tests, and a 20-task suite where reference
+referential integrity, reconciliation, freshness, value
+domains, and ordering. Current results, with limits: 30 of 30 seeded faults
+caught, 279 tests, and a 20-task suite where reference
 implementations pass 20/20 and 40/40 seeded faults are caught with counterexamples. No external
 submissions to the suite yet.
 
@@ -76,7 +77,7 @@ submissions to the suite yet.
   tables included, from a CLI, service, and plugin package. Not
   deployed yet, and not on PyPI yet.
 - **[delivery-time-quantiles](https://github.com/prateekkumbar4546/delivery-time-quantiles)**
-  (v0.6.0) - calibrated quantile forecasts for last-mile delivery
+  (v0.7.0) - calibrated quantile forecasts for last-mile delivery
   time, with split-conformal intervals, Mondrian per-city
   calibration, adaptive conformal calibration for drift, and
   cross-city holdouts, on public or synthetic data only. The demo
