@@ -5,9 +5,9 @@ plainly and the negative results stay up.
 
 ## Flagship: holds
 
-**[holds](https://github.com/prateekkumbar4546/holds)** - contracts
-for Python data code. Prove a function within stated bounds, or get
-the counterexample.
+**[holds](https://github.com/prateekkumbar4546/holds)** (v0.9.0) -
+contracts for Python data code. Prove a function within stated
+bounds, or get the counterexample.
 
 You write a short contract, what a function requires and what it
 ensures, and `holds` checks an implementation against it. Verdicts are
@@ -19,28 +19,38 @@ graded by how strong the evidence actually is:
 - `VACUOUS`: the contract accepts wrong outputs too, so it proves
   nothing, and the report says so instead of passing quietly.
 
-Current results, stated with their limits: 12 of 12 seeded buggy
-implementations caught in the benchmark, and a 20-task suite where the
-reference implementations pass 20/20 and 40/40 seeded faults are caught
-with counterexamples. There are no external submissions to the suite
-yet. Start with the demo in the repo, it runs one of each verdict.
+The same idea covers dataframe invariants over plain dict rows:
+train/test separation and leakage, schema and uniqueness, point in
+time joins, join cardinality, deduplication and idempotency,
+aggregation conservation, distribution drift, and referential
+integrity, so an order pointing at a deleted customer fails with the
+orphan key named instead of vanishing in an inner join.
+
+Current results, stated with their limits: 18 of 18 seeded buggy
+implementations caught in the benchmark, 171 tests, and a 20-task
+suite where the reference implementations pass 20/20 and 40/40 seeded
+faults are caught with counterexamples. There are no external
+submissions to the suite yet. Start with the demo in the repo, it runs
+one of each verdict.
 
 ## Also building
 
-- **[TableLift](https://github.com/prateekkumbar4546/tablelift)** -
-  PDF tables to clean Excel, CSV, or JSON. CLI, FastAPI service, and
-  MCP tool from the same conversion core. Text-based PDFs take a free,
-  deterministic path; scanned PDFs can use an optional vision model,
-  or are rejected with a clear message instead of a silent bad result.
-  84/84 end-to-end checks passing. Not deployed yet, and not on PyPI yet.
-- **[delivery-time-quantiles](https://github.com/prateekkumbar4546/delivery-time-quantiles)** -
-  calibrated quantile forecasts for last-mile delivery time. Predict
-  p10 / p50 / p90 instead of a single promise, then measure whether the
-  interval contains the truth as often as it claims. Pinball loss,
-  interval coverage and width, chronological splits, and cross-city
-  holdouts, on public or synthetic data only. The demo shows coverage
-  dropping on future and held-out-city data, which is the point of
-  measuring it.
+- **[TableLift](https://github.com/prateekkumbar4546/tablelift)**
+  (v0.2.0) - PDF tables to clean Excel, CSV, or JSON, ruled and
+  borderless tables included. CLI, FastAPI service, and MCP tool from
+  the same conversion core. Text-based PDFs take a free, deterministic
+  path; scanned PDFs can use an optional vision model, or are rejected
+  with a clear message instead of a silent bad result. 108/108
+  end-to-end checks passing. Not deployed yet, and not on PyPI yet.
+- **[delivery-time-quantiles](https://github.com/prateekkumbar4546/delivery-time-quantiles)**
+  (v0.3.0) - calibrated quantile forecasts for last-mile delivery
+  time. Predict p10 / p50 / p90 instead of a single promise, then
+  measure whether the interval contains the truth as often as it
+  claims. Split-conformal intervals with Mondrian per-city
+  calibration, pinball loss, interval coverage and width,
+  chronological splits, and cross-city holdouts, on public or
+  synthetic data only. The demo shows coverage dropping on future and
+  held-out-city data, which is the point of measuring it.
 - **[rea-hunt](https://github.com/prateekkumbar4546/rea-hunt)** -
   evidence-gated vulnerability hunting for JS/Electron and native
   binaries, using REA and Ghidra. 15 rules, and no finding is reported
