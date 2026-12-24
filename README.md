@@ -25,11 +25,15 @@ synthetic, and negative results stay up.
   prevented, rollback verified 10 of 10, 0 of 4 false positives on
   clean agents. 104 tests.
 - **[agent-eval-harness](https://github.com/prateekkumbar4546/agent-eval-harness)**
-  (v0.1.0) - evals for agents that fail loudly. Grades the answer,
+  (v0.2.0) - evals for agents that fail loudly. Grades the answer,
   tool calls, trajectory, and output contract, accounts for cost and
-  latency, and gates regressions against a baseline run in CI. Smoke
-  suite: good example 15 of 15, bad example 0 of 15, seeded faults
-  caught 28 of 28. 154 tests.
+  latency, and gates regressions against a baseline run in CI. Version
+  0.2.0 adds statistical comparison (Wilson intervals, a paired
+  bootstrap over tasks, and an exact McNemar test) and repeated-run
+  stability that names flaky tasks, so one flipped task is reported
+  as inconclusive instead of a regression. Smoke suite: good example
+  15 of 15, bad example 0 of 15, seeded faults caught 31 of 31.
+  177 tests.
 - **[agent-loop-runtime](https://github.com/prateekkumbar4546/agent-loop-runtime)**
   (v0.1.0) - an agent loop runtime with planning, tool use,
   reflection, and hard budget limits. On seeded mock tasks the loop
@@ -51,7 +55,7 @@ and
 
 ## Contracts layer
 
-**[holds](https://github.com/prateekkumbar4546/holds)** (v0.13.0) -
+**[holds](https://github.com/prateekkumbar4546/holds)** (v0.14.0) -
 contracts for Python data code, the layer under the agent work. Prove
 a function within stated bounds, or get the counterexample. Verdicts
 are graded by how strong the evidence actually is: `PROVED_BOUNDED`
@@ -65,8 +69,9 @@ The same idea covers dataframe invariants over plain dict rows:
 leakage, schema and uniqueness, point in time joins, deduplication
 and idempotency, aggregation conservation, distribution drift,
 referential integrity, reconciliation, freshness, value
-domains, and ordering. Current results, with limits: 30 of 30 seeded faults
-caught, 279 tests, and a 20-task suite where reference
+domains, ordering, and cross-field implication (delivered implies a
+delivery time, a refund no larger than the amount paid). Current
+results, with limits: 33 of 33 seeded faults caught, 304 tests, and a 20-task suite where reference
 implementations pass 20/20 and 40/40 seeded faults are caught with counterexamples. No external
 submissions to the suite yet.
 
