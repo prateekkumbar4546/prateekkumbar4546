@@ -56,6 +56,13 @@ yet. Start with the demo in the repo, it runs one of each verdict.
 - **[grok-desk](https://github.com/prateekkumbar4546/grok-desk)** -
   paper-only trading desk where every part prints its reasoning and a
   skeptic can veto. Live orders are impossible by design.
+- **[ai-host-reels](https://github.com/prateekkumbar4546/ai-host-reels)** -
+  dry-run planner and cost calculator for AI-host short-form video
+  batches. Plans and prices batches only, no generation and no spend.
+- **[rattle-experiments](https://github.com/prateekkumbar4546/rattle-experiments)** -
+  contract-first components for the Rattle language, with Python
+  reference implementations and property tests. Experimental and
+  unverified.
 
 ## Earlier work
 
