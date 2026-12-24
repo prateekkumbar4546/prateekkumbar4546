@@ -50,7 +50,7 @@ and
 
 ## Contracts layer
 
-**[holds](https://github.com/prateekkumbar4546/holds)** (v0.11.0) -
+**[holds](https://github.com/prateekkumbar4546/holds)** (v0.12.0) -
 contracts for Python data code, the layer under the agent work. Prove
 a function within stated bounds, or get the counterexample. Verdicts
 are graded by how strong the evidence actually is: `PROVED_BOUNDED`
@@ -63,10 +63,10 @@ report says so instead of passing quietly).
 The same idea covers dataframe invariants over plain dict rows:
 leakage, schema and uniqueness, point in time joins, deduplication
 and idempotency, aggregation conservation, distribution drift,
-referential integrity, reconciliation, and freshness. Current
-results, with limits: 24 of 24 seeded faults caught, 227 tests, and a
-20-task suite where reference implementations pass 20/20 and 40/40
-seeded faults are caught with counterexamples. No external
+referential integrity, reconciliation, freshness, and value
+domains. Current results, with limits: 27 of 27 seeded faults
+caught, 253 tests, and a 20-task suite where reference
+implementations pass 20/20 and 40/40 seeded faults are caught with counterexamples. No external
 submissions to the suite yet.
 
 ## Applied ML evidence
@@ -76,8 +76,9 @@ submissions to the suite yet.
   tables included, from a CLI, service, and plugin package. Not
   deployed yet, and not on PyPI yet.
 - **[delivery-time-quantiles](https://github.com/prateekkumbar4546/delivery-time-quantiles)**
-  - calibrated quantile forecasts for last-mile delivery time, with
-  split-conformal intervals, Mondrian per-city calibration, and
+  (v0.6.0) - calibrated quantile forecasts for last-mile delivery
+  time, with split-conformal intervals, Mondrian per-city
+  calibration, adaptive conformal calibration for drift, and
   cross-city holdouts, on public or synthetic data only. The demo
   shows coverage dropping on future and held-out-city data, which is
   the point of measuring it.
