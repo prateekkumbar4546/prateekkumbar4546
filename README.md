@@ -1,76 +1,90 @@
-I build small, working tools and publish the evidence, including when
-the evidence says the idea does not work. Most of what is here is new
-and still finding its audience, so the READMEs state the limits
-plainly and the negative results stay up.
+# Prateek Kumar Kumbar
 
-## Flagship: holds
+**GenAI engineer. Forward deployed engineer. Senior Data Scientist.**
+
+I build agent systems that can be graded, gated, and rolled back:
+eval harnesses, contract-graded agent loops, and the deployment
+tooling that decides whether a customer GenAI pilot survives
+production. Five to six years across data science, machine learning,
+AI, and GenAI. Senior Data Scientist at Walmart, working on last-mile
+delivery ML. MS in Applied Data Science, Syracuse University.
+
+Most of what is here is new and still finding its audience, so the
+READMEs state the limits plainly, synthetic benchmarks are labelled
+synthetic, and negative results stay up.
+
+## Flagship GenAI: agents, evals, deployment
+
+- **[agent-loop-contracts](https://github.com/prateekkumbar4546/agent-loop-contracts)**
+  (v0.1.0) - contract-graded agent loops. Every step is graded
+  against preconditions, postconditions, invariants, trajectory
+  rules, and a budget governor before it stands. A failing step rolls
+  back to the last verified checkpoint, trajectory diffing makes agent
+  changes reviewable like code diffs, and failure traces compile into
+  regression evals. Synthetic seeded benchmark: 10 of 10 harms
+  prevented, rollback verified 10 of 10, 0 of 4 false positives on
+  clean agents. 104 tests.
+- **[agent-eval-harness](https://github.com/prateekkumbar4546/agent-eval-harness)**
+  (v0.1.0) - evals for agents that fail loudly. Grades the answer,
+  tool calls, trajectory, and output contract, accounts for cost and
+  latency, and gates regressions against a baseline run in CI. Smoke
+  suite: good example 15 of 15, bad example 0 of 15, seeded faults
+  caught 28 of 28. 154 tests.
+- **[agent-loop-runtime](https://github.com/prateekkumbar4546/agent-loop-runtime)**
+  (v0.1.0) - an agent loop runtime with planning, tool use,
+  reflection, and hard budget limits. On seeded mock tasks the loop
+  scored 0.9819 against 0.6978 for a single-shot baseline, at about
+  five times the tokens. Mock tasks with stated limits, not provider
+  measurements. 53 tests.
+- **[fde-toolkit](https://github.com/prateekkumbar4546/fde-toolkit)**
+  (v0.1.0) - forward deployed engineer toolkit for GenAI deployments:
+  RAG eval, prompt version eval pinned to runs, LLM observability
+  grouped and priced, readiness gates, and discovery to handoff
+  templates. Synthetic demo, labelled synthetic. 67 tests.
+
+Writing on this work:
+[contract-graded agent loops](https://prateekkumbar4546.github.io/writing/contract-graded-agent-loops.html),
+[grading trajectories and cost](https://prateekkumbar4546.github.io/writing/agent-eval-harness-graders-trajectory-cost-gates.html),
+and
+[FDE eval gates](https://prateekkumbar4546.github.io/writing/fde-eval-gates-rag-prompt-observability.html).
+
+## Contracts layer
 
 **[holds](https://github.com/prateekkumbar4546/holds)** (v0.11.0) -
-contracts for Python data code. Prove a function within stated
-bounds, or get the counterexample.
-
-You write a short contract, what a function requires and what it
-ensures, and `holds` checks an implementation against it. Verdicts are
-graded by how strong the evidence actually is:
-
-- `PROVED_BOUNDED`: exhaustive over a stated domain, and only that domain.
-- `TESTED`: seeded random search, no counterexample in N cases.
-- `FAILED`: a concrete counterexample, shrunk to a small case.
-- `VACUOUS`: the contract accepts wrong outputs too, so it proves
-  nothing, and the report says so instead of passing quietly.
+contracts for Python data code, the layer under the agent work. Prove
+a function within stated bounds, or get the counterexample. Verdicts
+are graded by how strong the evidence actually is: `PROVED_BOUNDED`
+(exhaustive over a stated domain, and only that domain), `TESTED`
+(seeded random search, no counterexample in N cases), `FAILED` (a
+concrete counterexample, shrunk to a small case), and `VACUOUS` (the
+contract accepts wrong outputs too, so it proves nothing, and the
+report says so instead of passing quietly).
 
 The same idea covers dataframe invariants over plain dict rows:
-train/test separation and leakage, schema and uniqueness, point in
-time joins, join cardinality, deduplication and idempotency,
-aggregation conservation, distribution drift, referential
-integrity, reconciliation between two tables, and freshness,
-so an order pointing at a deleted customer fails with the
-orphan key named instead of vanishing in an inner join,
-per-store totals that were swapped between stores fail even
-when the grand total matches, and a store that stopped
-reporting fails by name even while other stores keep the
-table looking current.
+leakage, schema and uniqueness, point in time joins, deduplication
+and idempotency, aggregation conservation, distribution drift,
+referential integrity, reconciliation, and freshness. Current
+results, with limits: 24 of 24 seeded faults caught, 227 tests, and a
+20-task suite where reference implementations pass 20/20 and 40/40
+seeded faults are caught with counterexamples. No external
+submissions to the suite yet.
 
-Current results, stated with their limits: 24 of 24 seeded buggy
-implementations caught in the benchmark, 227 tests, and a 20-task
-suite where the reference implementations pass 20/20 and 40/40 seeded
-faults are caught with counterexamples. There are no external
-submissions to the suite yet. Start with the demo in the repo, it runs
-one of each verdict.
+## Applied ML evidence
 
-## Also building
-
-- **[TableLift](https://github.com/prateekkumbar4546/tablelift)**
-  (v0.2.0) - PDF tables to clean Excel, CSV, or JSON, ruled and
-  borderless tables included. CLI, FastAPI service, and MCP tool from
-  the same conversion core. Text-based PDFs take a free, deterministic
-  path; scanned PDFs can use an optional vision model, or are rejected
-  with a clear message instead of a silent bad result. 112/112
-  end-to-end checks passing. Not deployed yet, and not on PyPI yet.
+- **[TableLift](https://github.com/prateekkumbar4546/tablelift)** -
+  PDF tables to clean Excel, CSV, or JSON, ruled and borderless
+  tables included, from a CLI, service, and plugin package. Not
+  deployed yet, and not on PyPI yet.
 - **[delivery-time-quantiles](https://github.com/prateekkumbar4546/delivery-time-quantiles)**
-  (v0.5.0) - calibrated quantile forecasts for last-mile delivery
-  time. Predict p10 / p50 / p90 instead of a single promise, then
-  measure whether the interval contains the truth as often as it
-  claims. Split-conformal intervals with Mondrian per-city
-  calibration, pinball loss, interval coverage and width,
-  chronological splits, and cross-city holdouts, on public or
-  synthetic data only. Per-segment coverage reports with Wilson
-  intervals keep a small segment's noisy coverage estimate from
-  being read as evidence, and opt-in shrinkage pools small segments
-  toward the global adjustment instead of a hard fallback cliff.
-  Opt-in hourly weather features join when both temperature and
-  precipitation columns are present in training data; on synthetic
-  data where precipitation slows deliveries by construction, they
-  cut MAE from 5.870 to 5.509 minutes and mean interval width from
-  19.003 to 18.110 at about the same coverage, which is not a real
-  weather effect. The demo shows coverage dropping on future and
-  held-out-city data, which is the point of measuring it.
+  - calibrated quantile forecasts for last-mile delivery time, with
+  split-conformal intervals, Mondrian per-city calibration, and
+  cross-city holdouts, on public or synthetic data only. The demo
+  shows coverage dropping on future and held-out-city data, which is
+  the point of measuring it.
 - **[rea-hunt](https://github.com/prateekkumbar4546/rea-hunt)** -
   evidence-gated vulnerability hunting for JS/Electron and native
-  binaries, using REA and Ghidra. 15 rules, and no finding is reported
-  unless it cites the exact evidence behind it. Candidates without
-  citable evidence are rejected and logged. A clean zero is a valid
-  result. Lawful, in-scope targets only.
+  binaries. No finding is reported unless it cites the exact evidence
+  behind it. Lawful, in-scope targets only.
 
 ## Smaller experiments
 
@@ -95,11 +109,18 @@ prediction, hotel booking cancellation, customer churn with PySpark,
 news and review summarisation, flight price prediction. I keep them
 public for transparency. They are history, not current work.
 
+Co-author, "Unified Framework of Dimensionality Reduction and Text
+Categorization", International Journal of Engineering and
+Technology, 2018. DOI: 10.14419/ijet.v7i3.29.21397.
+
 ## How I work
 
-- Ship a working version, with tests and a README, before talking about it.
-- Publish the scoreboard, including negative results.
-- Say what a result does not show, next to the result.
+- Evals first. Grade the answer, the trajectory, and the bill.
+- Guardrails at runtime, not just dashboards after the damage.
+- Ship a working version, with tests and a README, before talking
+  about it.
+- Publish the scoreboard, including negative results, and say what a
+  result does not show, next to the result.
 - Paper only for trading research. Security research is lawful and
   in-scope only.
 
