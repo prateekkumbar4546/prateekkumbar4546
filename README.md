@@ -5,7 +5,7 @@ plainly and the negative results stay up.
 
 ## Flagship: holds
 
-**[holds](https://github.com/prateekkumbar4546/holds)** (v0.9.0) -
+**[holds](https://github.com/prateekkumbar4546/holds)** (v0.10.0) -
 contracts for Python data code. Prove a function within stated
 bounds, or get the counterexample.
 
@@ -22,12 +22,14 @@ graded by how strong the evidence actually is:
 The same idea covers dataframe invariants over plain dict rows:
 train/test separation and leakage, schema and uniqueness, point in
 time joins, join cardinality, deduplication and idempotency,
-aggregation conservation, distribution drift, and referential
-integrity, so an order pointing at a deleted customer fails with the
-orphan key named instead of vanishing in an inner join.
+aggregation conservation, distribution drift, referential
+integrity, and reconciliation between two tables, so an order
+pointing at a deleted customer fails with the orphan key named
+instead of vanishing in an inner join, and per-store totals that
+were swapped between stores fail even when the grand total matches.
 
-Current results, stated with their limits: 18 of 18 seeded buggy
-implementations caught in the benchmark, 171 tests, and a 20-task
+Current results, stated with their limits: 21 of 21 seeded buggy
+implementations caught in the benchmark, 199 tests, and a 20-task
 suite where the reference implementations pass 20/20 and 40/40 seeded
 faults are caught with counterexamples. There are no external
 submissions to the suite yet. Start with the demo in the repo, it runs
@@ -40,17 +42,20 @@ one of each verdict.
   borderless tables included. CLI, FastAPI service, and MCP tool from
   the same conversion core. Text-based PDFs take a free, deterministic
   path; scanned PDFs can use an optional vision model, or are rejected
-  with a clear message instead of a silent bad result. 108/108
+  with a clear message instead of a silent bad result. 112/112
   end-to-end checks passing. Not deployed yet, and not on PyPI yet.
 - **[delivery-time-quantiles](https://github.com/prateekkumbar4546/delivery-time-quantiles)**
-  (v0.3.0) - calibrated quantile forecasts for last-mile delivery
+  (v0.4.0) - calibrated quantile forecasts for last-mile delivery
   time. Predict p10 / p50 / p90 instead of a single promise, then
   measure whether the interval contains the truth as often as it
   claims. Split-conformal intervals with Mondrian per-city
   calibration, pinball loss, interval coverage and width,
   chronological splits, and cross-city holdouts, on public or
-  synthetic data only. The demo shows coverage dropping on future and
-  held-out-city data, which is the point of measuring it.
+  synthetic data only. Per-segment coverage reports with Wilson
+  intervals keep a small segment's noisy coverage estimate from
+  being read as evidence, and opt-in shrinkage pools small segments
+  toward the global adjustment instead of a hard fallback cliff.
+  The demo shows coverage dropping on future and held-out-city data, which is the point of measuring it.
 - **[rea-hunt](https://github.com/prateekkumbar4546/rea-hunt)** -
   evidence-gated vulnerability hunting for JS/Electron and native
   binaries, using REA and Ghidra. 15 rules, and no finding is reported
