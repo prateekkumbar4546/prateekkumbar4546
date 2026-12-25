@@ -25,15 +25,17 @@ synthetic, and negative results stay up.
   prevented, rollback verified 10 of 10, 0 of 4 false positives on
   clean agents. 104 tests.
 - **[agent-eval-harness](https://github.com/prateekkumbar4546/agent-eval-harness)**
-  (v0.2.0) - evals for agents that fail loudly. Grades the answer,
+  (v0.3.0) - evals for agents that fail loudly. Grades the answer,
   tool calls, trajectory, and output contract, accounts for cost and
   latency, and gates regressions against a baseline run in CI. Version
-  0.2.0 adds statistical comparison (Wilson intervals, a paired
-  bootstrap over tasks, and an exact McNemar test) and repeated-run
-  stability that names flaky tasks, so one flipped task is reported
-  as inconclusive instead of a regression. Smoke suite: good example
-  15 of 15, bad example 0 of 15, seeded faults caught 31 of 31.
-  177 tests.
+  0.3.0 adds pass@k and pass^k sampling, so capability and reliability
+  are different numbers: on the synthetic smoke suite a sometimes
+  right example scores pass@3 1.000 and pass^3 0.100, with the
+  observed cost of all attempts attached. Version 0.2.0 added
+  statistical comparison (Wilson intervals, a paired bootstrap over
+  tasks, and an exact McNemar test) and repeated-run stability that
+  names flaky tasks. Smoke suite: good example 15 of 15, bad example
+  0 of 15, seeded faults caught 34 of 34. 203 tests.
 - **[agent-loop-runtime](https://github.com/prateekkumbar4546/agent-loop-runtime)**
   (v0.1.0) - an agent loop runtime with planning, tool use,
   reflection, and hard budget limits. On seeded mock tasks the loop
@@ -48,6 +50,7 @@ synthetic, and negative results stay up.
 
 Writing on this work:
 [contract-graded agent loops](https://prateekkumbar4546.github.io/writing/contract-graded-agent-loops.html),
+[pass@k and pass^k](https://prateekkumbar4546.github.io/writing/agent-eval-pass-at-k-pass-pow-k-capability-reliability.html),
 [grading trajectories and cost](https://prateekkumbar4546.github.io/writing/agent-eval-harness-graders-trajectory-cost-gates.html),
 [FDE eval gates](https://prateekkumbar4546.github.io/writing/fde-eval-gates-rag-prompt-observability.html),
 and
@@ -55,7 +58,7 @@ and
 
 ## Contracts layer
 
-**[holds](https://github.com/prateekkumbar4546/holds)** (v0.14.0) -
+**[holds](https://github.com/prateekkumbar4546/holds)** (v0.15.0) -
 contracts for Python data code, the layer under the agent work. Prove
 a function within stated bounds, or get the counterexample. Verdicts
 are graded by how strong the evidence actually is: `PROVED_BOUNDED`
@@ -69,9 +72,11 @@ The same idea covers dataframe invariants over plain dict rows:
 leakage, schema and uniqueness, point in time joins, deduplication
 and idempotency, aggregation conservation, distribution drift,
 referential integrity, reconciliation, freshness, value
-domains, ordering, and cross-field implication (delivered implies a
-delivery time, a refund no larger than the amount paid). Current
-results, with limits: 33 of 33 seeded faults caught, 304 tests, and a 20-task suite where reference
+domains, ordering, cross-field implication (delivered implies a
+delivery time, a refund no larger than the amount paid), and
+interval overlap and coverage gaps (no double-booked room, no two
+prices in force on one day). Current results, with limits: 36 of 36
+seeded faults caught, 330 tests, and a 20-task suite where reference
 implementations pass 20/20 and 40/40 seeded faults are caught with counterexamples. No external
 submissions to the suite yet.
 
