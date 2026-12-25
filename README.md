@@ -6,7 +6,7 @@ I build agent systems that can be graded, gated, and rolled back:
 eval harnesses, contract-graded agent loops, and the deployment
 tooling that decides whether a customer GenAI pilot survives
 production. Five to six years across data science, machine learning,
-AI, and GenAI. Senior Data Scientist at Walmart, working on last-mile
+AI, and GenAI. Senior Data Scientist working on last-mile
 delivery ML. MS in Applied Data Science, Syracuse University.
 
 Most of what is here is new and still finding its audience, so the
