@@ -16,12 +16,17 @@ synthetic, and negative results stay up.
 ## Flagship GenAI: agents, evals, deployment
 
 - **[agent-loop-contracts](https://github.com/prateekkumbar4546/agent-loop-contracts)**
-  (v0.10.0) - contract-graded agent loops. Every step is graded
+  (v0.11.0) - contract-graded agent loops. Every step is graded
   against preconditions, postconditions, invariants, trajectory
   rules, and a budget governor before it stands. A failing step rolls
   back to the last verified checkpoint, trajectory diffing makes agent
   changes reviewable like code diffs, and failure traces compile into
-  regression evals. Version 0.10.0 adds delegation contracts:
+  regression evals. Version 0.11.0 adds checkpoint and resume
+  contracts: a resumed run is held to its checkpoint, so state,
+  step, budget, and effect history carry across a restart and the
+  split run grades equivalent to the uninterrupted run. The
+  checkpoint fingerprint is tamper evidence, not a signature.
+  Version 0.10.0 added delegation contracts:
   authority may only narrow as work is handed down, sibling grants
   reserve against the parent envelope, and scope is attributed per
   actor. Version 0.9.0 added provenance contracts for untrusted flow
@@ -34,7 +39,10 @@ synthetic, and negative results stay up.
   positives on 10 clean near misses. Provenance seeded cases: 8 of 8
   planted flows caught, 0 false positives on 8 clean near misses.
   Composition seeded cases: 8 planted failures caught, 0 false
-  positives on 8 clean near misses. 418 tests.
+  positives on 8 clean near misses. Resume seeded cases: 12 of 12
+  planted resume faults caught, 0 false positives on 12 clean near
+  misses. Benchmark: 17 of 17 faulty scenarios detected, 0 false
+  positives on 11 clean scenarios. 482 tests.
 - **[agent-eval-harness](https://github.com/prateekkumbar4546/agent-eval-harness)**
   (v0.6.0) - evals for agents that fail loudly. Grades the answer,
   tool calls, trajectory, and output contract, accounts for cost and
@@ -66,6 +74,7 @@ synthetic, and negative results stay up.
   missing evidence. Synthetic demo, labelled synthetic. 107 tests.
 
 Writing on this work:
+[checkpoint and resume contracts](https://prateekkumbar4546.github.io/writing/checkpoint-resume-equivalence-restart-balance-100-agent-loop-contracts.html),
 [contract-graded agent loops](https://prateekkumbar4546.github.io/writing/contract-graded-agent-loops.html),
 [pass@k and pass^k](https://prateekkumbar4546.github.io/writing/agent-eval-pass-at-k-pass-pow-k-capability-reliability.html),
 [grading trajectories and cost](https://prateekkumbar4546.github.io/writing/agent-eval-harness-graders-trajectory-cost-gates.html),
