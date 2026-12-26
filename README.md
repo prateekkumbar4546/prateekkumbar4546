@@ -16,39 +16,45 @@ synthetic, and negative results stay up.
 ## Flagship GenAI: agents, evals, deployment
 
 - **[agent-loop-contracts](https://github.com/prateekkumbar4546/agent-loop-contracts)**
-  (v0.1.0) - contract-graded agent loops. Every step is graded
+  (v0.7.0) - contract-graded agent loops. Every step is graded
   against preconditions, postconditions, invariants, trajectory
   rules, and a budget governor before it stands. A failing step rolls
   back to the last verified checkpoint, trajectory diffing makes agent
   changes reviewable like code diffs, and failure traces compile into
-  regression evals. Synthetic seeded benchmark: 10 of 10 harms
-  prevented, rollback verified 10 of 10, 0 of 4 false positives on
-  clean agents. 104 tests.
+  regression evals. Version 0.7.0 adds temporal deadline contracts
+  with pending, satisfied, and violated states, after stall and cycle
+  detection, contract gap fuzzing, exactly-once effect contracts, and
+  counterexample minimisation. Seeded deadline cases: 8 planted misses
+  detected, 0 false positives on 8 clean trajectories. 275 tests.
 - **[agent-eval-harness](https://github.com/prateekkumbar4546/agent-eval-harness)**
-  (v0.4.0) - evals for agents that fail loudly. Grades the answer,
+  (v0.6.0) - evals for agents that fail loudly. Grades the answer,
   tool calls, trajectory, and output contract, accounts for cost and
   latency, and gates regressions against a baseline run in CI. Version
-  0.4.0 adds a failure taxonomy across saved runs, so every failure
-  lands in one primary category and suite faults are not counted
-  against the agent. Version 0.3.0 added pass@k and pass^k sampling, so capability and reliability
+  0.6.0 adds per-tag slice comparison with Holm correction, naming
+  masked regressions where the headline improves while one slice
+  collapses. Version 0.5.0 added per task pass rate intervals next to
+  pass@k and pass^k, and version 0.3.0 added pass@k and pass^k sampling, so capability and reliability
   are different numbers: on the synthetic smoke suite a sometimes
   right example scores pass@3 1.000 and pass^3 0.100, with the
   observed cost of all attempts attached. Version 0.2.0 added
   statistical comparison (Wilson intervals, a paired bootstrap over
   tasks, and an exact McNemar test) and repeated-run stability that
   names flaky tasks. Smoke suite: good example 15 of 15, bad example
-  0 of 15, seeded faults caught 37 of 37. 228 tests.
+  0 of 15, seeded faults caught 42 of 42. 259 tests.
 - **[agent-loop-runtime](https://github.com/prateekkumbar4546/agent-loop-runtime)**
-  (v0.1.0) - an agent loop runtime with planning, tool use,
-  reflection, and hard budget limits. On seeded mock tasks the loop
-  scored 0.9819 against 0.6978 for a single-shot baseline, at about
-  five times the tokens. Mock tasks with stated limits, not provider
-  measurements. 53 tests.
+  (v0.3.0) - an agent loop runtime with planning, tool use,
+  reflection, and hard budget limits. Version 0.3.0 adds a per-tool
+  circuit breaker, after near-duplicate loop detection in 0.2.0. On
+  seeded mock tasks the loop scored 0.9819 against 0.6978 for a
+  single-shot baseline, at about five times the tokens. Mock tasks
+  with stated limits, not provider measurements. 104 tests.
 - **[fde-toolkit](https://github.com/prateekkumbar4546/fde-toolkit)**
-  (v0.1.0) - forward deployed engineer toolkit for GenAI deployments:
+  (v0.3.0) - forward deployed engineer toolkit for GenAI deployments:
   RAG eval, prompt version eval pinned to runs, LLM observability
   grouped and priced, readiness gates, and discovery to handoff
-  templates. Synthetic demo, labelled synthetic. 67 tests.
+  templates. Version 0.3.0 adds a deployment gate: one go or no-go
+  verdict over readiness, trace, and RAG signals that fails closed on
+  missing evidence. Synthetic demo, labelled synthetic. 107 tests.
 
 Writing on this work:
 [contract-graded agent loops](https://prateekkumbar4546.github.io/writing/contract-graded-agent-loops.html),
@@ -60,7 +66,7 @@ and
 
 ## Contracts layer
 
-**[holds](https://github.com/prateekkumbar4546/holds)** (v0.16.0) -
+**[holds](https://github.com/prateekkumbar4546/holds)** (v0.17.0) -
 contracts for Python data code, the layer under the agent work. Prove
 a function within stated bounds, or get the counterexample. Verdicts
 are graded by how strong the evidence actually is: `PROVED_BOUNDED`
@@ -78,8 +84,11 @@ domains, ordering, cross-field implication (delivered implies a
 delivery time, a refund no larger than the amount paid), and
 interval overlap and coverage gaps (no double-booked room, no two
 prices in force on one day), and monotonic sequences (a cumulative
-counter reset or a quota refill fails naming both rows). Current results, with limits: 39 of 39
-seeded faults caught, 356 tests, and a 20-task suite where reference
+counter reset or a quota refill fails naming both rows), and cadence
+(successive events in each group at most a stated gap apart, so a
+heartbeat feed that stalls and recovers fails naming the rows around
+the hole). Current results, with limits: 42 of 42
+seeded faults caught, 386 tests, and a 20-task suite where reference
 implementations pass 20/20 and 40/40 seeded faults are caught with counterexamples. No external
 submissions to the suite yet.
 
@@ -90,12 +99,14 @@ submissions to the suite yet.
   tables included, from a CLI, service, and plugin package. Not
   deployed yet, and not on PyPI yet.
 - **[delivery-time-quantiles](https://github.com/prateekkumbar4546/delivery-time-quantiles)**
-  (v0.8.0) - calibrated quantile forecasts for last-mile delivery
+  (v0.10.0) - calibrated quantile forecasts for last-mile delivery
   time, with split-conformal intervals, Mondrian per-city
   calibration, adaptive conformal calibration for drift, per-quantile
-  calibration with weighted interval score, and cross-city holdouts, on public or synthetic data only. The demo
-  shows coverage dropping on future and held-out-city data, which is
-  the point of measuring it.
+  calibration with weighted interval score, paired score comparison
+  with a bootstrap interval on identical rows, and cross-city
+  holdouts, on public or synthetic data only. The demo shows coverage
+  dropping on future and held-out-city data, which is the point of
+  measuring it. 94 tests.
 - **[rea-hunt](https://github.com/prateekkumbar4546/rea-hunt)** -
   evidence-gated vulnerability hunting for JS/Electron and native
   binaries. No finding is reported unless it cites the exact evidence
