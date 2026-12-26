@@ -16,20 +16,25 @@ synthetic, and negative results stay up.
 ## Flagship GenAI: agents, evals, deployment
 
 - **[agent-loop-contracts](https://github.com/prateekkumbar4546/agent-loop-contracts)**
-  (v0.8.0) - contract-graded agent loops. Every step is graded
+  (v0.10.0) - contract-graded agent loops. Every step is graded
   against preconditions, postconditions, invariants, trajectory
   rules, and a budget governor before it stands. A failing step rolls
   back to the last verified checkpoint, trajectory diffing makes agent
   changes reviewable like code diffs, and failure traces compile into
-  regression evals. Version 0.8.0 adds contract composition:
+  regression evals. Version 0.10.0 adds delegation contracts:
+  authority may only narrow as work is handed down, sibling grants
+  reserve against the parent envelope, and scope is attributed per
+  actor. Version 0.9.0 added provenance contracts for untrusted flow
+  into privileged tools, and 0.8.0 contract composition:
   alternatives, quorums, exactly-one, and guarded rules that fail
   closed on unknown ground, after temporal deadline contracts,
-  stall and cycle
-  detection, contract gap fuzzing, exactly-once effect contracts, and
-  counterexample minimisation. Seeded deadline cases: 8 planted misses
-  detected, 0 false positives on 8 clean trajectories. Composition
-  seeded cases: 8 planted failures caught, 0 false positives on 8
-  clean near misses. 312 tests.
+  stall and cycle detection, contract gap fuzzing, exactly-once
+  effect contracts, and counterexample minimisation. Seeded
+  delegation cases: 10 of 10 planted authority faults caught, 0 false
+  positives on 10 clean near misses. Provenance seeded cases: 8 of 8
+  planted flows caught, 0 false positives on 8 clean near misses.
+  Composition seeded cases: 8 planted failures caught, 0 false
+  positives on 8 clean near misses. 418 tests.
 - **[agent-eval-harness](https://github.com/prateekkumbar4546/agent-eval-harness)**
   (v0.6.0) - evals for agents that fail loudly. Grades the answer,
   tool calls, trajectory, and output contract, accounts for cost and
