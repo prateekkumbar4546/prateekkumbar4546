@@ -6,8 +6,8 @@ I build agent systems that can be graded, gated, and rolled back:
 eval harnesses, contract-graded agent loops, and the deployment
 tooling that decides whether a customer GenAI pilot survives
 production. Five to six years across data science, machine learning,
-AI, and GenAI. Senior Data Scientist working on last-mile
-delivery ML. MS in Applied Data Science, Syracuse University.
+AI, and GenAI. Senior Data Scientist working on production
+ML at scale. MS in Applied Data Science, Syracuse University.
 
 Most of what is here is new and still finding its audience, so the
 READMEs state the limits plainly, synthetic benchmarks are labelled
@@ -117,7 +117,7 @@ submissions to the suite yet.
   tables included, from a CLI, service, and plugin package. Not
   deployed yet, and not on PyPI yet.
 - **[delivery-time-quantiles](https://github.com/prateekkumbar4546/delivery-time-quantiles)**
-  (v0.10.0) - calibrated quantile forecasts for last-mile delivery
+  (v0.10.0) - calibrated quantile forecasts for delivery
   time, with split-conformal intervals, Mondrian per-city
   calibration, adaptive conformal calibration for drift, per-quantile
   calibration with weighted interval score, paired score comparison
