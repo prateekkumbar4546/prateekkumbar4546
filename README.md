@@ -16,17 +16,22 @@ synthetic, and negative results stay up.
 ## Flagship GenAI: agents, evals, deployment
 
 - **[agent-loop-contracts](https://github.com/prateekkumbar4546/agent-loop-contracts)**
-  (v0.11.0) - contract-graded agent loops. Every step is graded
+  (v0.13.0) - contract-graded agent loops. Every step is graded
   against preconditions, postconditions, invariants, trajectory
   rules, and a budget governor before it stands. A failing step rolls
   back to the last verified checkpoint, trajectory diffing makes agent
   changes reviewable like code diffs, and failure traces compile into
-  regression evals. Version 0.11.0 adds checkpoint and resume
-  contracts: a resumed run is held to its checkpoint, so state,
-  step, budget, and effect history carry across a restart and the
-  split run grades equivalent to the uninterrupted run. The
-  checkpoint fingerprint is tamper evidence, not a signature.
-  Version 0.10.0 added delegation contracts:
+  regression evals. Version 0.13.0 adds termination certificates:
+  finishing is a checked proof obligation, not a budget running out.
+  A certificate names a ranking measure over numeric state keys, and
+  every accepted step must strictly decrease it, apart from a bounded
+  number of grace steps that may hold it equal and never grow it. A
+  single integer key carries an exact step bound. Float and multi-key
+  measures report no bound rather than an invented one. Version
+  0.12.0 added fork-join branch contracts, so parallel branches merge
+  against the fork point or the join refuses, naming the branches,
+  key, and values in conflict. Version 0.11.0 added checkpoint and
+  resume contracts, and 0.10.0 delegation contracts:
   authority may only narrow as work is handed down, sibling grants
   reserve against the parent envelope, and scope is attributed per
   actor. Version 0.9.0 added provenance contracts for untrusted flow
@@ -41,13 +46,22 @@ synthetic, and negative results stay up.
   Composition seeded cases: 8 planted failures caught, 0 false
   positives on 8 clean near misses. Resume seeded cases: 12 of 12
   planted resume faults caught, 0 false positives on 12 clean near
-  misses. Benchmark: 17 of 17 faulty scenarios detected, 0 false
-  positives on 11 clean scenarios. 482 tests.
+  misses. Fork-join seeded cases: 12 planted join faults caught, 0
+  false positives on 12 clean near misses. Termination seeded cases:
+  5 planted breaks caught, 0 false positives on 4 clean near misses.
+  Benchmark: 18 of 18 faulty scenarios detected, 0 false positives on
+  12 clean scenarios. 585 tests.
 - **[agent-eval-harness](https://github.com/prateekkumbar4546/agent-eval-harness)**
-  (v0.6.0) - evals for agents that fail loudly. Grades the answer,
+  (v0.8.0) - evals for agents that fail loudly. Grades the answer,
   tool calls, trajectory, and output contract, accounts for cost and
   latency, and gates regressions against a baseline run in CI. Version
-  0.6.0 adds per-tag slice comparison with Holm correction, naming
+  0.8.0 adds judge calibration against gold labels: Cohen's kappa, per
+  class precision, recall, and F1, and expected calibration error when
+  confidences are supplied, so an always-pass judge that is 90 percent
+  accurate on a 90 percent passing gold set scores kappa 0 and cannot
+  certify a release. Version 0.7.0 added run-over-run trend detection
+  for slow drift no single step gate catches, and 0.6.0 per-tag slice
+  comparison with Holm correction, naming
   masked regressions where the headline improves while one slice
   collapses. Version 0.5.0 added per task pass rate intervals next to
   pass@k and pass^k, and version 0.3.0 added pass@k and pass^k sampling, so capability and reliability
@@ -57,23 +71,35 @@ synthetic, and negative results stay up.
   statistical comparison (Wilson intervals, a paired bootstrap over
   tasks, and an exact McNemar test) and repeated-run stability that
   names flaky tasks. Smoke suite: good example 15 of 15, bad example
-  0 of 15, seeded faults caught 42 of 42. 259 tests.
+  0 of 15, seeded faults caught 50 of 50. 332 tests.
 - **[agent-loop-runtime](https://github.com/prateekkumbar4546/agent-loop-runtime)**
-  (v0.3.0) - an agent loop runtime with planning, tool use,
-  reflection, and hard budget limits. Version 0.3.0 adds a per-tool
-  circuit breaker, after near-duplicate loop detection in 0.2.0. On
-  seeded mock tasks the loop scored 0.9819 against 0.6978 for a
-  single-shot baseline, at about five times the tokens. Mock tasks
-  with stated limits, not provider measurements. 104 tests.
+  (v0.4.0) - an agent loop runtime with planning, tool use,
+  reflection, and hard budget limits. Version 0.4.0 adds circuit
+  breaker cooldown backoff: each failed half-open probe grows the
+  cooldown, so a tool that stays down is probed less often, with no
+  random jitter, so checkpoints and replay stay exactly reproducible.
+  In the seeded eval, long-outage probes fell from 200 with a fixed
+  cooldown to 40 with backoff, while recovery was detected later,
+  stated plainly. Version 0.3.0 added a per-tool circuit breaker,
+  after near-duplicate loop detection in 0.2.0. On seeded mock tasks
+  the loop scored 0.9819 against 0.6978 for a single-shot baseline, at
+  about five times the tokens. Mock tasks with stated limits, not
+  provider measurements. 120 tests.
 - **[fde-toolkit](https://github.com/prateekkumbar4546/fde-toolkit)**
-  (v0.3.0) - forward deployed engineer toolkit for GenAI deployments:
+  (v0.4.0) - forward deployed engineer toolkit for GenAI deployments:
   RAG eval, prompt version eval pinned to runs, LLM observability
   grouped and priced, readiness gates, and discovery to handoff
-  templates. Version 0.3.0 adds a deployment gate: one go or no-go
-  verdict over readiness, trace, and RAG signals that fails closed on
-  missing evidence. Synthetic demo, labelled synthetic. 107 tests.
+  templates. Version 0.4.0 adds gate evidence bundles: the inputs,
+  effective thresholds, and gate report packaged with SHA-256 digests,
+  so a quoted verdict can be recomputed and audited later, with
+  optional HMAC signing. Digests give integrity, not authenticity, and
+  the docs state that limit plainly. In the seeded eval, eleven tamper
+  families are each detected 40 of 40. Version 0.3.0 added a
+  deployment gate that fails closed on missing evidence. Synthetic
+  demo, labelled synthetic. 141 tests.
 
 Writing on this work:
+[termination certificates](https://prateekkumbar4546.github.io/writing/termination-certificates-loop-must-finish-agent-loop-contracts.html),
 [checkpoint and resume contracts](https://prateekkumbar4546.github.io/writing/checkpoint-resume-equivalence-restart-balance-100-agent-loop-contracts.html),
 [contract-graded agent loops](https://prateekkumbar4546.github.io/writing/contract-graded-agent-loops.html),
 [pass@k and pass^k](https://prateekkumbar4546.github.io/writing/agent-eval-pass-at-k-pass-pow-k-capability-reliability.html),
