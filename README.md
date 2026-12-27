@@ -16,12 +16,16 @@ synthetic, and negative results stay up.
 ## Flagship GenAI: agents, evals, deployment
 
 - **[agent-loop-contracts](https://github.com/prateekkumbar4546/agent-loop-contracts)**
-  (v0.17.0) - contract-graded agent loops. Every step is graded
+  (v0.18.0) - contract-graded agent loops. Every step is graded
   against preconditions, postconditions, invariants, trajectory
   rules, and a budget governor before it stands. A failing step rolls
   back to the last verified checkpoint, trajectory diffing makes agent
   changes reviewable like code diffs, and failure traces compile into
-  regression evals. Version 0.17.0 adds circuit breaker contracts:
+  regression evals. Version 0.18.0 adds budget reservation expiry and
+  reclamation: a stalled child reservation returns its unspent units
+  to the parent pool at expiry, committed spend is never reclaimed,
+  and spend or renewal after expiry is refused by name. Version
+  0.17.0 added circuit breaker contracts:
   a failing dependency stops getting called, and a probe after the
   cooldown decides recovery. Every admission must be settled with a
   recorded success or failure, so successes cannot be invented to
@@ -70,14 +74,16 @@ synthetic, and negative results stay up.
   positives on 8 clean near misses. Lease seeded cases: 9 of 9
   planted breaks caught, 0 false positives on 9 clean near misses.
   Circuit breaker seeded cases: 9 planted breaks caught, 0 false
-  positives on 9 clean near misses. Benchmark: 21 of 21 faulty
-  scenarios detected and prevented, 0 false positives on 15 clean
-  scenarios. 695 tests.
+  positives on 9 clean near misses. Benchmark: 22 of 22 faulty
+  scenarios detected and prevented, 0 false positives on 16 clean
+  scenarios. 722 tests.
 - **[agent-eval-harness](https://github.com/prateekkumbar4546/agent-eval-harness)**
-  (v0.12.0) - evals for agents that fail loudly. Grades the answer,
+  (v0.13.0) - evals for agents that fail loudly. Grades the answer,
   tool calls, trajectory, and output contract, accounts for cost and
   latency, and gates regressions against a baseline run in CI. Version
-  0.12.0 adds a quality, cost, and latency Pareto frontier across
+  0.13.0 adds a paired sequential probability ratio test, so a
+  comparison can stop early with valid error rates instead of
+  peeking at a fixed-sample test. Version 0.12.0 added a quality, cost, and latency Pareto frontier across
   runs: a run dominates another when it is at least as good on every
   axis and strictly better somewhere, dominated runs are layered with
   their dominators named, identical twins both stay on the frontier,
@@ -108,7 +114,7 @@ synthetic, and negative results stay up.
   statistical comparison (Wilson intervals, a paired bootstrap over
   tasks, and an exact McNemar test) and repeated-run stability that
   names flaky tasks. Smoke suite: good example 15 of 15, bad example
-  0 of 15, seeded faults caught 59 of 59. 416 tests.
+  0 of 15, seeded faults caught 62 of 62. 452 tests.
 - **[agent-loop-runtime](https://github.com/prateekkumbar4546/agent-loop-runtime)**
   (v0.7.0) - an agent loop runtime with planning, tool use,
   reflection, and hard budget limits. Version 0.7.0 adds graceful
