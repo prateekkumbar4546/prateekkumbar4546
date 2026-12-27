@@ -16,12 +16,17 @@ synthetic, and negative results stay up.
 ## Flagship GenAI: agents, evals, deployment
 
 - **[agent-loop-contracts](https://github.com/prateekkumbar4546/agent-loop-contracts)**
-  (v0.15.0) - contract-graded agent loops. Every step is graded
+  (v0.16.0) - contract-graded agent loops. Every step is graded
   against preconditions, postconditions, invariants, trajectory
   rules, and a budget governor before it stands. A failing step rolls
   back to the last verified checkpoint, trajectory diffing makes agent
   changes reviewable like code diffs, and failure traces compile into
-  regression evals. Version 0.15.0 adds compensation contracts: an
+  regression evals. Version 0.16.0 adds lease and fencing contracts:
+  a paused worker that wakes up after a takeover is fenced out by
+  token arithmetic, not timing luck. Every takeover mints a higher
+  fencing token, and a write under a stale, expired, released, or
+  wrong-holder token is refused before it runs. Version 0.15.0 added
+  compensation contracts: an
   irreversible effect with no declared, idempotent undo is refused
   before it commits, rollback runs compensations in strict reverse
   order, and a failed compensation is reported by name and retried,
@@ -55,9 +60,10 @@ synthetic, and negative results stay up.
   false positives on 12 clean near misses. Termination seeded cases:
   5 planted breaks caught, 0 false positives on 4 clean near misses.
   Compensation seeded cases: 8 of 8 planted breaks caught, 0 false
-  positives on 8 clean near misses. Benchmark: 19 of 19 faulty
-  scenarios detected, 0 false positives on 13 clean scenarios.
-  635 tests.
+  positives on 8 clean near misses. Lease seeded cases: 9 of 9
+  planted breaks caught, 0 false positives on 9 clean near misses.
+  Benchmark: 20 of 20 faulty scenarios detected and prevented, 0
+  false positives on 14 clean scenarios. 664 tests.
 - **[agent-eval-harness](https://github.com/prateekkumbar4546/agent-eval-harness)**
   (v0.10.0) - evals for agents that fail loudly. Grades the answer,
   tool calls, trajectory, and output contract, accounts for cost and
@@ -84,8 +90,15 @@ synthetic, and negative results stay up.
   names flaky tasks. Smoke suite: good example 15 of 15, bad example
   0 of 15, seeded faults caught 53 of 53. 349 tests.
 - **[agent-loop-runtime](https://github.com/prateekkumbar4546/agent-loop-runtime)**
-  (v0.5.0) - an agent loop runtime with planning, tool use,
-  reflection, and hard budget limits. Version 0.5.0 adds per-tool
+  (v0.6.0) - an agent loop runtime with planning, tool use,
+  reflection, and hard budget limits. Version 0.6.0 adds deadline
+  budget propagation: every tool call is granted a slice of the
+  remaining wall-clock budget before it starts, ordinary tools cannot
+  spend the cleanup reserve, and a call that cannot get the minimum
+  slice is denied before it runs. In the seeded eval, cleanup and
+  finish success was 1.00 with the policy against 0.00 without, at
+  mean work successes of 0.00 against 2.00 because late output is
+  discarded, stated plainly. Version 0.5.0 added per-tool
   rate limiting: a token bucket per tool, denied calls run no handler
   and charge nothing, and bucket state survives checkpoint and resume.
   In the seeded eval a burst ran 30 handler calls limited against 209
@@ -100,7 +113,7 @@ synthetic, and negative results stay up.
   after near-duplicate loop detection in 0.2.0. On seeded mock tasks
   the loop scored 0.9819 against 0.6978 for a single-shot baseline, at
   about five times the tokens. Mock tasks with stated limits, not
-  provider measurements. 143 tests.
+  provider measurements. 178 tests.
 - **[fde-toolkit](https://github.com/prateekkumbar4546/fde-toolkit)**
   (v0.5.0) - forward deployed engineer toolkit for GenAI deployments:
   RAG eval, prompt version eval pinned to runs, LLM observability
@@ -118,6 +131,7 @@ synthetic, and negative results stay up.
   demo, labelled synthetic. 176 tests.
 
 Writing on this work:
+[lease and fencing contracts](https://prateekkumbar4546.github.io/writing/lease-fencing-contracts-stale-holder-overwrites-takeover-agent-loop-contracts.html),
 [compensation contracts](https://prateekkumbar4546.github.io/writing/compensation-contracts-half-finished-saga-undoes-itself-agent-loop-contracts.html),
 [termination certificates](https://prateekkumbar4546.github.io/writing/termination-certificates-loop-must-finish-agent-loop-contracts.html),
 [checkpoint and resume contracts](https://prateekkumbar4546.github.io/writing/checkpoint-resume-equivalence-restart-balance-100-agent-loop-contracts.html),
