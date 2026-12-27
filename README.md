@@ -310,3 +310,4 @@ counterexample that breaks a claim in a README is a good issue too.
 
 - Portfolio and writing: https://prateekkumbar4546.github.io/
 - LinkedIn: https://www.linkedin.com/in/prateekkk/
+- ORCID: https://orcid.org/0009-0004-3194-6672
