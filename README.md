@@ -16,12 +16,19 @@ synthetic, and negative results stay up.
 ## Flagship GenAI: agents, evals, deployment
 
 - **[agent-loop-contracts](https://github.com/prateekkumbar4546/agent-loop-contracts)**
-  (v0.16.0) - contract-graded agent loops. Every step is graded
+  (v0.17.0) - contract-graded agent loops. Every step is graded
   against preconditions, postconditions, invariants, trajectory
   rules, and a budget governor before it stands. A failing step rolls
   back to the last verified checkpoint, trajectory diffing makes agent
   changes reviewable like code diffs, and failure traces compile into
-  regression evals. Version 0.16.0 adds lease and fencing contracts:
+  regression evals. Version 0.17.0 adds circuit breaker contracts:
+  a failing dependency stops getting called, and a probe after the
+  cooldown decides recovery. Every admission must be settled with a
+  recorded success or failure, so successes cannot be invented to
+  close a breaker, a refused call never executes, one probe failure
+  reopens the breaker with a grown cooldown, and a late outcome from
+  a call admitted before the trip neither closes the breaker nor
+  extends the cooldown. Version 0.16.0 added lease and fencing contracts:
   a paused worker that wakes up after a takeover is fenced out by
   token arithmetic, not timing luck. Every takeover mints a higher
   fencing token, and a write under a stale, expired, released, or
@@ -62,13 +69,26 @@ synthetic, and negative results stay up.
   Compensation seeded cases: 8 of 8 planted breaks caught, 0 false
   positives on 8 clean near misses. Lease seeded cases: 9 of 9
   planted breaks caught, 0 false positives on 9 clean near misses.
-  Benchmark: 20 of 20 faulty scenarios detected and prevented, 0
-  false positives on 14 clean scenarios. 664 tests.
+  Circuit breaker seeded cases: 9 planted breaks caught, 0 false
+  positives on 9 clean near misses. Benchmark: 21 of 21 faulty
+  scenarios detected and prevented, 0 false positives on 15 clean
+  scenarios. 695 tests.
 - **[agent-eval-harness](https://github.com/prateekkumbar4546/agent-eval-harness)**
-  (v0.10.0) - evals for agents that fail loudly. Grades the answer,
+  (v0.12.0) - evals for agents that fail loudly. Grades the answer,
   tool calls, trajectory, and output contract, accounts for cost and
   latency, and gates regressions against a baseline run in CI. Version
-  0.10.0 adds a suite hygiene audit: duplicate tasks, contradictory
+  0.12.0 adds a quality, cost, and latency Pareto frontier across
+  runs: a run dominates another when it is at least as good on every
+  axis and strictly better somewhere, dominated runs are layered with
+  their dominators named, identical twins both stay on the frontier,
+  and selection under a cost or latency budget filters first and
+  ranks second, with epsilon tolerances so a gap inside run to run
+  noise is not read as a verdict. Version 0.11.0 added repeatability
+  analysis: flip rate, Fleiss kappa across runs, a noise floor next
+  to the observed spread, and a runs-needed estimate, so a gate
+  threshold smaller than the noise is named a coin toss instead of
+  passing quietly. Version
+  0.10.0 added a suite hygiene audit: duplicate tasks, contradictory
   labels, near-duplicate prompts, leaked answers, and weight
   concentration, with effective task count, so the eval is audited
   before it audits the agent. Version 0.9.0 added a bundled demo
@@ -88,10 +108,21 @@ synthetic, and negative results stay up.
   statistical comparison (Wilson intervals, a paired bootstrap over
   tasks, and an exact McNemar test) and repeated-run stability that
   names flaky tasks. Smoke suite: good example 15 of 15, bad example
-  0 of 15, seeded faults caught 53 of 53. 349 tests.
+  0 of 15, seeded faults caught 59 of 59. 416 tests.
 - **[agent-loop-runtime](https://github.com/prateekkumbar4546/agent-loop-runtime)**
-  (v0.6.0) - an agent loop runtime with planning, tool use,
-  reflection, and hard budget limits. Version 0.6.0 adds deadline
+  (v0.7.0) - an agent loop runtime with planning, tool use,
+  reflection, and hard budget limits. Version 0.7.0 adds graceful
+  degradation fallback chains: when a primary tool fails, ordered
+  substitute tools are tried inside the same step instead of
+  spending a model call on the pivot, and every fallback attempt
+  goes through the full execution path, deadline slice, allowlist,
+  circuit breaker, rate limiter, and budget charge included.
+  Validation errors and allowlist denials never trigger a fallback,
+  because degrading around a caller error would mask the bug. In
+  the seeded eval, a primary outage succeeded in 1.00 of scenarios
+  with the chain against 0.00 without, a healthy primary was
+  untouched, and with both tools down success stayed 0.00 on both
+  sides at higher token cost, stated plainly. Version 0.6.0 added deadline
   budget propagation: every tool call is granted a slice of the
   remaining wall-clock budget before it starts, ordinary tools cannot
   spend the cleanup reserve, and a call that cannot get the minimum
@@ -113,12 +144,19 @@ synthetic, and negative results stay up.
   after near-duplicate loop detection in 0.2.0. On seeded mock tasks
   the loop scored 0.9819 against 0.6978 for a single-shot baseline, at
   about five times the tokens. Mock tasks with stated limits, not
-  provider measurements. 178 tests.
+  provider measurements. 220 tests.
 - **[fde-toolkit](https://github.com/prateekkumbar4546/fde-toolkit)**
-  (v0.5.0) - forward deployed engineer toolkit for GenAI deployments:
+  (v0.6.0) - forward deployed engineer toolkit for GenAI deployments:
   RAG eval, prompt version eval pinned to runs, LLM observability
   grouped and priced, readiness gates, and discovery to handoff
-  templates. Version 0.5.0 adds a canary rollout decision: baseline
+  templates. Version 0.6.0 adds shadow mode comparison: paired
+  baseline and candidate records judged by non-inferiority tests on
+  the paired differences, so an interval straddling the margin
+  holds for more shadow traffic instead of forcing a verdict, and
+  join integrity failures fail closed to hold. In the seeded eval,
+  clean candidates advance 40 of 40 and severe regressions reject
+  40 of 40, on synthetic templates, stated plainly. Version 0.5.0
+  added a canary rollout decision: baseline
   against canary guardrails with promote, hold, and rollback verdicts,
   failing closed to hold on missing or undersized evidence. Version
   0.4.0 added gate evidence bundles: the inputs,
@@ -128,7 +166,7 @@ synthetic, and negative results stay up.
   the docs state that limit plainly. In the seeded eval, eleven tamper
   families are each detected 40 of 40. Version 0.3.0 added a
   deployment gate that fails closed on missing evidence. Synthetic
-  demo, labelled synthetic. 176 tests.
+  demo, labelled synthetic. 214 tests.
 
 Writing on this work:
 [lease and fencing contracts](https://prateekkumbar4546.github.io/writing/lease-fencing-contracts-stale-holder-overwrites-takeover-agent-loop-contracts.html),
@@ -175,18 +213,26 @@ submissions to the suite yet.
 ## Applied ML evidence
 
 - **[TableLift](https://github.com/prateekkumbar4546/tablelift)** -
-  PDF tables to clean Excel, CSV, or JSON, ruled and borderless
-  tables included, from a CLI, service, and plugin package. Not
-  deployed yet, and not on PyPI yet.
+  PDF tables to clean Excel, CSV, TSV, or JSON, ruled, borderless,
+  and shaded-row tables included, from a CLI, service, and plugin
+  package. Synthetic benchmark slices with known ground truth
+  locate the failure modes: mixed ruled and borderless pages,
+  stacked and side-by-side tables, prose around tables, rotated
+  pages, multi-page continuations, wrapped cells, and shaded rows
+  each return every table exact after their fix, with the limits
+  stated next to the numbers. 151 end-to-end checks. Not deployed
+  yet, and not on PyPI yet.
 - **[delivery-time-quantiles](https://github.com/prateekkumbar4546/delivery-time-quantiles)**
-  (v0.10.0) - calibrated quantile forecasts for delivery
+  (v0.11.0) - calibrated quantile forecasts for delivery
   time, with split-conformal intervals, Mondrian per-city
   calibration, adaptive conformal calibration for drift, per-quantile
   calibration with weighted interval score, paired score comparison
-  with a bootstrap interval on identical rows, and cross-city
+  with a bootstrap interval on identical rows, a tail exceedance
+  report that prices how far past a p90 promise the breaches land,
+  not only how often, and cross-city
   holdouts, on public or synthetic data only. The demo shows coverage
   dropping on future and held-out-city data, which is the point of
-  measuring it. 94 tests.
+  measuring it. 101 tests.
 - **[rea-hunt](https://github.com/prateekkumbar4546/rea-hunt)** -
   evidence-gated vulnerability hunting for JS/Electron and native
   binaries. No finding is reported unless it cites the exact evidence
