@@ -16,12 +16,17 @@ synthetic, and negative results stay up.
 ## Flagship GenAI: agents, evals, deployment
 
 - **[agent-loop-contracts](https://github.com/prateekkumbar4546/agent-loop-contracts)**
-  (v0.13.0) - contract-graded agent loops. Every step is graded
+  (v0.15.0) - contract-graded agent loops. Every step is graded
   against preconditions, postconditions, invariants, trajectory
   rules, and a budget governor before it stands. A failing step rolls
   back to the last verified checkpoint, trajectory diffing makes agent
   changes reviewable like code diffs, and failure traces compile into
-  regression evals. Version 0.13.0 adds termination certificates:
+  regression evals. Version 0.15.0 adds compensation contracts: an
+  irreversible effect with no declared, idempotent undo is refused
+  before it commits, rollback runs compensations in strict reverse
+  order, and a failed compensation is reported by name and retried,
+  never swallowed. Version 0.14.0 added approval contracts, consent
+  bound to one exact action. Version 0.13.0 added termination certificates:
   finishing is a checked proof obligation, not a budget running out.
   A certificate names a ranking measure over numeric state keys, and
   every accepted step must strictly decrease it, apart from a bounded
@@ -49,13 +54,16 @@ synthetic, and negative results stay up.
   misses. Fork-join seeded cases: 12 planted join faults caught, 0
   false positives on 12 clean near misses. Termination seeded cases:
   5 planted breaks caught, 0 false positives on 4 clean near misses.
-  Benchmark: 18 of 18 faulty scenarios detected, 0 false positives on
-  12 clean scenarios. 585 tests.
+  Compensation seeded cases: 8 of 8 planted breaks caught, 0 false
+  positives on 8 clean near misses. Benchmark: 19 of 19 faulty
+  scenarios detected, 0 false positives on 13 clean scenarios.
+  635 tests.
 - **[agent-eval-harness](https://github.com/prateekkumbar4546/agent-eval-harness)**
-  (v0.8.0) - evals for agents that fail loudly. Grades the answer,
+  (v0.9.0) - evals for agents that fail loudly. Grades the answer,
   tool calls, trajectory, and output contract, accounts for cost and
   latency, and gates regressions against a baseline run in CI. Version
-  0.8.0 adds judge calibration against gold labels: Cohen's kappa, per
+  0.9.0 adds a bundled demo suite and install path, so a first run
+  needs no checkout. Version 0.8.0 added judge calibration against gold labels: Cohen's kappa, per
   class precision, recall, and F1, and expected calibration error when
   confidences are supplied, so an always-pass judge that is 90 percent
   accurate on a 90 percent passing gold set scores kappa 0 and cannot
@@ -73,8 +81,13 @@ synthetic, and negative results stay up.
   names flaky tasks. Smoke suite: good example 15 of 15, bad example
   0 of 15, seeded faults caught 50 of 50. 332 tests.
 - **[agent-loop-runtime](https://github.com/prateekkumbar4546/agent-loop-runtime)**
-  (v0.4.0) - an agent loop runtime with planning, tool use,
-  reflection, and hard budget limits. Version 0.4.0 adds circuit
+  (v0.5.0) - an agent loop runtime with planning, tool use,
+  reflection, and hard budget limits. Version 0.5.0 adds per-tool
+  rate limiting: a token bucket per tool, denied calls run no handler
+  and charge nothing, and bucket state survives checkpoint and resume.
+  In the seeded eval a burst ran 30 handler calls limited against 209
+  unlimited, at the same step count, stated plainly. Version 0.4.0
+  added circuit
   breaker cooldown backoff: each failed half-open probe grows the
   cooldown, so a tool that stays down is probed less often, with no
   random jitter, so checkpoints and replay stay exactly reproducible.
@@ -84,21 +97,25 @@ synthetic, and negative results stay up.
   after near-duplicate loop detection in 0.2.0. On seeded mock tasks
   the loop scored 0.9819 against 0.6978 for a single-shot baseline, at
   about five times the tokens. Mock tasks with stated limits, not
-  provider measurements. 120 tests.
+  provider measurements. 143 tests.
 - **[fde-toolkit](https://github.com/prateekkumbar4546/fde-toolkit)**
-  (v0.4.0) - forward deployed engineer toolkit for GenAI deployments:
+  (v0.5.0) - forward deployed engineer toolkit for GenAI deployments:
   RAG eval, prompt version eval pinned to runs, LLM observability
   grouped and priced, readiness gates, and discovery to handoff
-  templates. Version 0.4.0 adds gate evidence bundles: the inputs,
+  templates. Version 0.5.0 adds a canary rollout decision: baseline
+  against canary guardrails with promote, hold, and rollback verdicts,
+  failing closed to hold on missing or undersized evidence. Version
+  0.4.0 added gate evidence bundles: the inputs,
   effective thresholds, and gate report packaged with SHA-256 digests,
   so a quoted verdict can be recomputed and audited later, with
   optional HMAC signing. Digests give integrity, not authenticity, and
   the docs state that limit plainly. In the seeded eval, eleven tamper
   families are each detected 40 of 40. Version 0.3.0 added a
   deployment gate that fails closed on missing evidence. Synthetic
-  demo, labelled synthetic. 141 tests.
+  demo, labelled synthetic. 176 tests.
 
 Writing on this work:
+[compensation contracts](https://prateekkumbar4546.github.io/writing/compensation-contracts-half-finished-saga-undoes-itself-agent-loop-contracts.html),
 [termination certificates](https://prateekkumbar4546.github.io/writing/termination-certificates-loop-must-finish-agent-loop-contracts.html),
 [checkpoint and resume contracts](https://prateekkumbar4546.github.io/writing/checkpoint-resume-equivalence-restart-balance-100-agent-loop-contracts.html),
 [contract-graded agent loops](https://prateekkumbar4546.github.io/writing/contract-graded-agent-loops.html),
@@ -110,7 +127,7 @@ and
 
 ## Contracts layer
 
-**[holds](https://github.com/prateekkumbar4546/holds)** (v0.17.0) -
+**[holds](https://github.com/prateekkumbar4546/holds)** (v0.18.0) -
 contracts for Python data code, the layer under the agent work. Prove
 a function within stated bounds, or get the counterexample. Verdicts
 are graded by how strong the evidence actually is: `PROVED_BOUNDED`
@@ -131,8 +148,10 @@ prices in force on one day), and monotonic sequences (a cumulative
 counter reset or a quota refill fails naming both rows), and cadence
 (successive events in each group at most a stated gap apart, so a
 heartbeat feed that stalls and recovers fails naming the rows around
-the hole). Current results, with limits: 42 of 42
-seeded faults caught, 386 tests, and a 20-task suite where reference
+the hole), and schema evolution (backward and forward compatibility
+checked field by field, every breaking change named, a rename
+reported as removal plus addition). Current results, with limits:
+45 of 45 seeded faults caught, 417 tests, and a 20-task suite where reference
 implementations pass 20/20 and 40/40 seeded faults are caught with counterexamples. No external
 submissions to the suite yet.
 
