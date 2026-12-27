@@ -116,8 +116,15 @@ synthetic, and negative results stay up.
   names flaky tasks. Smoke suite: good example 15 of 15, bad example
   0 of 15, seeded faults caught 62 of 62. 452 tests.
 - **[agent-loop-runtime](https://github.com/prateekkumbar4546/agent-loop-runtime)**
-  (v0.7.0) - an agent loop runtime with planning, tool use,
-  reflection, and hard budget limits. Version 0.7.0 adds graceful
+  (v0.8.0) - an agent loop runtime with planning, tool use,
+  reflection, and hard budget limits. Version 0.8.0 adds prompt
+  prefix cache planning: block aligned KV reuse, shared-block
+  admission so unique suffixes cannot evict the shared prefix, and
+  cache-aware ordering inside priority tiers. In the seeded eval,
+  interleaved groups sharing 512 token prefixes reused 0 mean
+  tokens in arrival order and 5,222 planned, while grouped, unique,
+  and oversize prefixes gained nothing, stated plainly. Version
+  0.7.0 added graceful
   degradation fallback chains: when a primary tool fails, ordered
   substitute tools are tried inside the same step instead of
   spending a model call on the pivot, and every fallback attempt
@@ -150,12 +157,16 @@ synthetic, and negative results stay up.
   after near-duplicate loop detection in 0.2.0. On seeded mock tasks
   the loop scored 0.9819 against 0.6978 for a single-shot baseline, at
   about five times the tokens. Mock tasks with stated limits, not
-  provider measurements. 220 tests.
+  provider measurements. 242 tests.
 - **[fde-toolkit](https://github.com/prateekkumbar4546/fde-toolkit)**
-  (v0.6.0) - forward deployed engineer toolkit for GenAI deployments:
+  (v0.7.0) - forward deployed engineer toolkit for GenAI deployments:
   RAG eval, prompt version eval pinned to runs, LLM observability
   grouped and priced, readiness gates, and discovery to handoff
-  templates. Version 0.6.0 adds shadow mode comparison: paired
+  templates. Version 0.7.0 adds an inference budget gate for model
+  swaps: cost per successful task with failures in the numerator,
+  p95 latency, token budgets, a KV cache hit rate floor, and a
+  success floor, each judged by confidence interval with no
+  invented defaults. Version 0.6.0 added shadow mode comparison: paired
   baseline and candidate records judged by non-inferiority tests on
   the paired differences, so an interval straddling the margin
   holds for more shadow traffic instead of forcing a verdict, and
@@ -172,9 +183,14 @@ synthetic, and negative results stay up.
   the docs state that limit plainly. In the seeded eval, eleven tamper
   families are each detected 40 of 40. Version 0.3.0 added a
   deployment gate that fails closed on missing evidence. Synthetic
-  demo, labelled synthetic. 214 tests.
+  demo, labelled synthetic. 242 tests.
 
 Writing on this work:
+[prompt prefix cache planning](https://prateekkumbar4546.github.io/writing/prompt-prefix-cache-planning-kv-reuse-agent-loop-runtime.html),
+[inference budget gate](https://prateekkumbar4546.github.io/writing/inference-budget-gate-cost-per-success-fde-toolkit.html),
+[as-of join contracts](https://prateekkumbar4546.github.io/writing/as-of-join-contracts-future-price-priced-order-holds.html),
+[budget reservation expiry](https://prateekkumbar4546.github.io/writing/budget-reservation-expiry-stalled-holder-agent-loop-contracts.html),
+[Pareto frontier analysis](https://prateekkumbar4546.github.io/writing/pareto-frontier-quality-cost-latency-agent-eval-harness.html),
 [lease and fencing contracts](https://prateekkumbar4546.github.io/writing/lease-fencing-contracts-stale-holder-overwrites-takeover-agent-loop-contracts.html),
 [compensation contracts](https://prateekkumbar4546.github.io/writing/compensation-contracts-half-finished-saga-undoes-itself-agent-loop-contracts.html),
 [termination certificates](https://prateekkumbar4546.github.io/writing/termination-certificates-loop-must-finish-agent-loop-contracts.html),
@@ -188,7 +204,7 @@ and
 
 ## Contracts layer
 
-**[holds](https://github.com/prateekkumbar4546/holds)** (v0.18.0) -
+**[holds](https://github.com/prateekkumbar4546/holds)** (v0.19.0) -
 contracts for Python data code, the layer under the agent work. Prove
 a function within stated bounds, or get the counterexample. Verdicts
 are graded by how strong the evidence actually is: `PROVED_BOUNDED`
@@ -209,10 +225,12 @@ prices in force on one day), and monotonic sequences (a cumulative
 counter reset or a quota refill fails naming both rows), and cadence
 (successive events in each group at most a stated gap apart, so a
 heartbeat feed that stalls and recovers fails naming the rows around
-the hole), and schema evolution (backward and forward compatibility
+the hole), schema evolution (backward and forward compatibility
 checked field by field, every breaking change named, a rename
-reported as removal plus addition). Current results, with limits:
-45 of 45 seeded faults caught, 417 tests, and a 20-task suite where reference
+reported as removal plus addition), and as-of joins (the joined
+table checked row by row against the stated backward, forward, or
+nearest match, with tolerance and ambiguity named). Current
+results, with limits: 48 of 48 seeded faults caught, 460 tests, and a 20-task suite where reference
 implementations pass 20/20 and 40/40 seeded faults are caught with counterexamples. No external
 submissions to the suite yet.
 
