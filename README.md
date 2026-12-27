@@ -291,7 +291,7 @@ Technology, 2018. DOI: 10.14419/ijet.v7i3.29.21397.
 
 Author, "Prove the contract, not the code: evidence-graded
 verification for Python data pipelines", Zenodo, 2026. Preprint,
-not peer reviewed. DOI: 10.5281/zenodo.25696002.
+not peer reviewed. DOI: 10.5281/zenodo.25696885.
 
 ## How I work
 
