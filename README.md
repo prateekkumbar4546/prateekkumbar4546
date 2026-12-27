@@ -59,11 +59,14 @@ synthetic, and negative results stay up.
   scenarios detected, 0 false positives on 13 clean scenarios.
   635 tests.
 - **[agent-eval-harness](https://github.com/prateekkumbar4546/agent-eval-harness)**
-  (v0.9.0) - evals for agents that fail loudly. Grades the answer,
+  (v0.10.0) - evals for agents that fail loudly. Grades the answer,
   tool calls, trajectory, and output contract, accounts for cost and
   latency, and gates regressions against a baseline run in CI. Version
-  0.9.0 adds a bundled demo suite and install path, so a first run
-  needs no checkout. Version 0.8.0 added judge calibration against gold labels: Cohen's kappa, per
+  0.10.0 adds a suite hygiene audit: duplicate tasks, contradictory
+  labels, near-duplicate prompts, leaked answers, and weight
+  concentration, with effective task count, so the eval is audited
+  before it audits the agent. Version 0.9.0 added a bundled demo
+  suite and install path, so a first run needs no checkout. Version 0.8.0 added judge calibration against gold labels: Cohen's kappa, per
   class precision, recall, and F1, and expected calibration error when
   confidences are supplied, so an always-pass judge that is 90 percent
   accurate on a 90 percent passing gold set scores kappa 0 and cannot
@@ -79,7 +82,7 @@ synthetic, and negative results stay up.
   statistical comparison (Wilson intervals, a paired bootstrap over
   tasks, and an exact McNemar test) and repeated-run stability that
   names flaky tasks. Smoke suite: good example 15 of 15, bad example
-  0 of 15, seeded faults caught 50 of 50. 332 tests.
+  0 of 15, seeded faults caught 53 of 53. 349 tests.
 - **[agent-loop-runtime](https://github.com/prateekkumbar4546/agent-loop-runtime)**
   (v0.5.0) - an agent loop runtime with planning, tool use,
   reflection, and hard budget limits. Version 0.5.0 adds per-tool
