@@ -293,6 +293,10 @@ Author, "Prove the contract, not the code: evidence-graded
 verification for Python data pipelines", Zenodo, 2026. Preprint,
 not peer reviewed. DOI: 10.5281/zenodo.25696885.
 
+Author, "Where PDF Table Extraction Fails: A Reproducible Tiered
+Benchmark and a Shipped Borderless Fallback", Zenodo, 2026.
+Preprint, not peer reviewed. DOI: 10.5281/zenodo.25845983.
+
 ## How I work
 
 - Evals first. Grade the answer, the trajectory, and the bill.
